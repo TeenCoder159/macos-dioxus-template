@@ -1,0 +1,18 @@
+[package]
+name = "macos-temp"
+version = "0.1.0"
+authors = ["TeenCoder159 <no1umang@gmail.com>"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+cocoa = "0.26.1"
+dioxus = { version = "0.6.0", features = [] }
+image = "0.25.6"
+
+[features]
+default = ["desktop"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]
