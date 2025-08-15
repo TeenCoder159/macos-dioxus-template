@@ -74,7 +74,7 @@ fn App() -> Element {
     // Create tray icon
     let builder = TrayIconBuilder::new()
         .with_menu(Box::new(menu))
-        .with_tooltip("KomoDo")
+        .with_tooltip("Template")
         .with_icon(icon);
 
     provide_context(builder.build().expect("tray icon builder failed"));
