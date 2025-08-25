@@ -1,4 +1,3 @@
-use std::rc::Rc;
 use dioxus::desktop::tao::platform::macos::WindowExtMacOS;
 use dioxus::desktop::tao::{
     event_loop::EventLoopBuilder,
@@ -9,6 +8,7 @@ use dioxus::desktop::trayicon::{Icon, TrayIconBuilder};
 use dioxus::desktop::{use_global_shortcut, window, DesktopService, WindowBuilder};
 use dioxus::desktop::{use_tray_menu_event_handler, Config};
 use dioxus::prelude::*;
+use std::rc::Rc;
 
 const MAIN_CSS: Asset = asset!("/assets/main.css");
 
@@ -36,7 +36,6 @@ fn macos_window_config(main_window: &Rc<DesktopService>) {
     }
 }
 
-
 fn main() {
     let mut event_loop = EventLoopBuilder::with_user_event().build();
     event_loop.set_activation_policy(ActivationPolicy::Accessory);
@@ -62,10 +61,9 @@ fn load_icon(bytes: &[u8]) -> Icon {
     Icon::from_rgba(rgba, width, height).expect("Failed to create Icon")
 }
 
-
 #[component]
 fn App() -> Element {
-        let menu = Menu::new();
+    let menu = Menu::new();
     let quit_item = MenuItem::with_id("quit", "Quit", true, None);
 
     let icon = load_icon(include_bytes!("../assets/favicon.ico"));
@@ -111,4 +109,3 @@ fn App() -> Element {
 
     }
 }
-
